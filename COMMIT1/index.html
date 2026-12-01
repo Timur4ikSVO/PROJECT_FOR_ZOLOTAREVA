@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Учёт доходов и расходов (Прототип)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Учёт доходов и расходов</h1>
+        <p>Черновой макет (v0.1)</p>
+      </div>
+      <div class="balance-box">
+        <span>Текущий баланс:</span>
+        <strong id="balance">0 ₽</strong>
+      </div>
+    </header>
+
+    <div class="summary">
+      <div class="box">
+        <span>Доходы:</span>
+        <strong id="totalIncome">0 ₽</strong>
+      </div>
+      <div class="box">
+        <span>Расходы:</span>
+        <strong id="totalExpense">0 ₽</strong>
+      </div>
+      <div class="box">
+        <span>Разница:</span>
+        <strong id="difference">0 ₽</strong>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="panel">
+        <h2>Добавить операцию</h2>
+        <form id="operationForm">
+          <label>
+            Дата:
+            <input type="date" id="date" required>
+          </label>
+
+          <label>
+            Тип операции:
+            <select id="type">
+              <option value="expense">Расход</option>
+              <option value="income">Доход</option>
+            </select>
+          </label>
+
+          <label>
+            Категория:
+            <select id="category">
+              <option value="Продукты">Продукты</option>
+              <option value="Транспорт">Транспорт</option>
+              <option value="Учёба">Учёба</option>
+              <option value="Зарплата">Зарплата</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+
+          <label>
+            Сумма, ₽:
+            <input type="number" id="amount" placeholder="0" required>
+          </label>
+
+          <label>
+            Комментарий:
+            <input type="text" id="comment" placeholder="Необязательно">
+          </label>
+
+          <button type="submit">Добавить</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Список операций</h2>
+        <div id="operations">
+          <p>Операций пока нет</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Сводка по категориям</h2>
+      <div id="categorySummary">
+        <p>Данные появятся после добавления операций</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
